@@ -1,0 +1,82 @@
+    body {
+      font-family: 'Poppins', sans-serif;
+      background:#F5F5F6 !important;
+    }
+
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+      .no-scrollbar {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .glassmorphism {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+           .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .cursor-grabbing {
+            cursor: grabbing !important;
+        }
+        
+        #categorySlider {
+            cursor: grab;
+        }
+        
+        @media (min-width: 1024px) {
+            #orderPanel {
+                display: flex !important;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+        }
+        
+        @media (max-width: 1023px) {
+            #orderPanel {
+                position: fixed;
+                top: 0;
+                right: 0;
+                height: 100vh !important;
+                min-height: 100vh !important;
+                max-height: 100vh !important;
+                z-index: 50;
+                transform: translateX(100%);
+                transition: transform 0.3s ease-in-out;
+                overflow-y: auto;
+            }
+        }
+        
+        @media (min-width: 1280px) {
+            .max-w-9xl {
+                max-width: 96rem;
+            }
+        }
+        
+        @media (min-width: 1440px) {
+            .max-w-9xl {
+                max-width: 100rem;
+            }
+        }
+        
+        @media (min-width: 1680px) {
+            .max-w-9xl {
+                max-width: 110rem;
+            }
+        }
+        img.dd {position: relative;width: 48px;height: 50px;}
+        .bg {
+    background: #fff;
+    border-radius: 50px;
+    height: 54pc;
+}

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foodly - Desktop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased">
+
+  <!-- Header: Desktop only -->
+  <header class="fixed top-0 left-0 right-0 z-50 hidden lg:block">
+    <div id="foodly-bar" class="mx-auto flex items-center justify-between gap-4 [border-radius:50px] border border-black/10 bg-white/80 px-6 py-4 backdrop-blur-md mt-4">
+
+      <!-- Brand Logo -->
+      <a id="brand" href="#" class="flex items-center gap-2" aria-label="Foodly Home">
+        <span class="text-2xl font-extrabold tracking-wide bg-gradient-to-r from-red-600 to-rose-500 bg-clip-text text-transparent">
+          FOODLY
+        </span>
+      </a>
+
+      <!-- Navigation Menu -->
+      <nav class="flex-1 flex justify-center">
+        <ul id="nav-list" class="flex items-center gap-3 px-4 py-2 bg-white rounded-full shadow-sm backdrop-blur-md ring-1 ring-black/5">
+          
+          <li>
+            <a href="#" class="nav-chip group inline-flex items-center gap-2 rounded-full px-4 py-2 transition bg-neutral-100 text-neutral-900 ring-1 ring-black/5">
+              <i class="ri-restaurant-2-line text-lg text-neutral-500 group-hover:text-neutral-700"></i>
+              <span class="font-medium">Main Dishes</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="nav-chip group inline-flex items-center gap-2 rounded-full px-4 py-2 transition hover:bg-neutral-100 hover:text-neutral-900 text-neutral-600">
+              <i class="ri-plant-line text-lg text-neutral-500 group-hover:text-neutral-700"></i>
+              <span class="font-medium">Vegan</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="nav-chip group inline-flex items-center gap-2 rounded-full px-4 py-2 transition hover:bg-neutral-100 hover:text-neutral-900 text-neutral-600">
+              <i class="ri-map-pin-2-line text-lg text-neutral-500 group-hover:text-neutral-700"></i>
+              <span class="font-medium">Street Food</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="nav-chip group inline-flex items-center gap-2 rounded-full px-4 py-2 transition hover:bg-neutral-100 hover:text-neutral-900 text-neutral-600">
+              <i class="ri-cake-2-line text-lg text-neutral-500 group-hover:text-neutral-700"></i>
+              <span class="font-medium">Desserts</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="nav-chip group inline-flex items-center gap-2 rounded-full px-4 py-2 transition hover:bg-neutral-100 hover:text-neutral-900 text-neutral-600">
+              <i class="ri-cup-line text-lg text-neutral-500 group-hover:text-neutral-700"></i>
+              <span class="font-medium">Drinks</span>
+            </a>
+          </li>
+
+        </ul>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <!-- Search -->
+        <button id="search-btn" class="h-10 w-10 rounded-full text-neutral-700 hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-red-500" aria-label="Search">
+          <i class="ri-search-line text-xl"></i>
+        </button>
+
+        <!-- Cart -->
+        <button id="cart-btn" class="rounded-full bg-gradient-to-r from-red-600 to-rose-600 px-5 py-2 text-white font-semibold shadow-md hover:from-red-700 hover:to-rose-700 focus:outline-none focus:ring-2 focus:ring-red-500" aria-label="Cart">
+          <i class="ri-shopping-bag-3-fill mr-2"></i> Cart
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+   <div class="mx-auto p-4 lg:p-7 relative hidden lg:block top-[90px]">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg">
+                <div id="category-section" class="rounded-[30px] p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Meal Category</h2>
+                    <div class="relative">
+                        <div id="category-container" class="flex gap-3 overflow-x-auto no-scrollbar pb-2 scroll-smooth draggable">
+                            <button class="category-btn active px-6 py-3 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-black text-white">Pasta</button>
+                            <button class="category-btn px-6 py-3 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200">Salad</button>
+                            <button class="category-btn px-6 py-3 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200">Seafood</button>
+                            <button class="category-btn px-6 py-3 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200">Soups</button>
+                            <button class="category-btn px-6 py-3 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200">Roasted Meats</button>
+                            <button class="category-btn px-6 py-3 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200">Oven-Baked</button>
+                            <button class="category-btn px-6 py-3 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200">Plant-Based</button>
+                            <button class="category-btn px-6 py-3 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200">Rice</button>
+                            <button class="category-btn px-6 py-3 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200">Desserts</button>
+                            <button class="category-btn px-6 py-3 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200">Beverages</button>
+                            <button class="category-btn px-6 py-3 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200">Appetizers</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="food-details" class="rounded-[30px] p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="relative">
+                            <div id="food-image" class="relative w-full aspect-square max-w-sm mx-auto">
+                                <div class="absolute inset-0 bg-gradient-to-br from-orange-100 to-red-100 rounded-full"></div>
+                                <img src="pasta.png" alt="Rotini Delight" class="relative z-10 w-full h-full object-cover rounded-full shadow-2xl">
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <h1 id="food-title" class="text-3xl font-bold text-gray-900 mb-2">Rotini Delight</h1>
+                                <p id="food-description" class="text-gray-600 leading-relaxed">A vibrant and flavorful pasta dish made with rotini, sun-dried tomatoes, and a rich tomato-based sauce.</p>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-3">Size</h3>
+                                <div class="flex gap-3">
+                                    <button class="size-btn active px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-black text-white">380g</button>
+                                    <button class="size-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200">480g</button>
+                                    <button class="size-btn px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200">560g</button>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-3">BUILD YOUR MEAL</h3>
+                                <div class="flex gap-4">
+                                    <div class="ingredient-item w-16 h-16 rounded-2xl border-2 border-gray-200 flex items-center justify-center cursor-pointer hover:border-gray-300 transition-colors">
+                                        <img src="garlic.webp" alt="Garlic" class="w-8 h-8">
+                                    </div>
+                                    <div class="ingredient-item w-16 h-16 rounded-2xl border-2 border-gray-200 flex items-center justify-center cursor-pointer hover:border-gray-300 transition-colors">
+                                        <img src="Tomato.jpg" alt="Tomato" class="w-8 h-8">
+                                    </div>
+                                    <div class="ingredient-item w-16 h-16 rounded-2xl border-2 border-gray-200 flex items-center justify-center cursor-pointer hover:border-gray-300 transition-colors">
+                                        <img src="basil.webp" alt="Basil" class="w-8 h-8">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between pt-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="flex items-center gap-3">
+                                        <button id="qty-minus" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors">
+                                            <i class="ri-subtract-line text-gray-600"></i>
+                                        </button>
+                                        <span id="quantity" class="text-lg font-semibold text-gray-800 min-w-[2rem] text-center">1</span>
+                                        <button id="qty-plus" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors">
+                                            <i class="ri-add-line text-gray-600"></i>
+                                        </button>
+                                    </div>
+                                    <span id="price" class="text-2xl font-bold text-gray-900"></span>
+                                </div>
+       <button class="flex rounded-full overflow-hidden text-white font-semibold text-lg">
+    <!-- Price Section -->
+    <span class="bg-black flex items-center justify-center px-5 py-3 border-r border-gray-600">
+        $4.50
+    </span>
+    <!-- Add to Order Section -->
+    <span class="bg-black flex items-center justify-center px-5 py-3 hover:bg-gray-800 transition-colors">
+        Add to 
+    </span>
+</button>
+
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-gray-600 text-sm font-medium mb-6 tracking-wide">RECOMMENDED PAIRINGS</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <img src="salad.png" alt="Caprese Salad" class="w-16 h-16 rounded-full object-cover">
+                                <div>
+                                    <h3 class="font-medium text-gray-900">Caprese Salad</h3>
+                                    <p class="text-sm text-gray-500">380g</p>
+                                    <p class="text-red-500 font-semibold mt-1">$3.50</p>
+                                </div>
+                            </div>
+                            <button class="w-8 h-8 bg-black rounded-full flex items-center justify-center hover:bg-gray-800 transition-colors">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <div class="rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <img src="Tomato.jpg" alt="Tomato Sauce" class="w-16 h-16 rounded-full object-cover">
+                                <div>
+                                    <h3 class="font-medium text-gray-900">Tomato Sauce</h3>
+                                    <p class="text-sm text-gray-500">150g</p>
+                                    <p class="text-red-500 font-semibold mt-1">$0.75</p>
+                                </div>
+                            </div>
+                            <button class="w-8 h-8 bg-black rounded-full flex items-center justify-center hover:bg-gray-800 transition-colors">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <div class="rounded-2xl p-4 shadow-sm border border-gray-100 flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <img src="lemon.jpg" alt="Iced Lemonade" class="w-16 h-16 rounded-full object-cover">
+                                <div>
+                                    <h3 class="font-medium text-gray-900">Iced Lemonade</h3>
+                                    <p class="text-sm text-gray-500">0.200L</p>
+                                    <p class="text-red-500 font-semibold mt-1">$1.50</p>
+                                </div>
+                            </div>
+                            <button class="w-8 h-8 bg-black rounded-full flex items-center justify-center hover:bg-gray-800 transition-colors">
+                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            </div>
+
+            <div class="lg:col-span-1">
+                <div id="order-sidebar" class="rounded-[30px] p-6 sticky top-6 bg-white border border-gray-100">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-gray-800">My Order</h2>
+                        <span class="text-sm text-gray-500">3 positions</span>
+                    </div>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div class="order-item flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-50 transition-colors">
+                            <img src="Chicken-Biryani.jpg" alt="Chicken Biryani" class="w-12 h-12 rounded-xl object-cover">
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-gray-800 text-sm">Chicken Biryani</h3>
+                                <p class="text-xs text-gray-500">460g</p>
+                                <p class="font-bold text-red-500 text-sm">$4.50</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button class="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors">
+                                    <i class="ri-subtract-line text-xs text-gray-600"></i>
+                                </button>
+                                <span class="text-sm font-medium text-gray-800 min-w-[1rem] text-center">1</span>
+                                <button class="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors">
+                                    <i class="ri-add-line text-xs text-gray-600"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="order-item flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-50 transition-colors">
+                            <img src="pizza.png" alt="Crust Supreme" class="w-12 h-12 rounded-xl object-cover">
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-gray-800 text-sm">Crust Supreme</h3>
+                                <p class="text-xs text-gray-500">460g</p>
+                                <p class="font-bold text-red-500 text-sm">$8.50</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button class="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors">
+                                    <i class="ri-subtract-line text-xs text-gray-600"></i>
+                                </button>
+                                <span class="text-sm font-medium text-gray-800 min-w-[1rem] text-center">1</span>
+                                <button class="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors">
+                                    <i class="ri-add-line text-xs text-gray-600"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="order-item flex items-center gap-3 p-3 rounded-2xl hover:bg-gray-50 transition-colors">
+                            <img src="LEMONADE.webp" alt="Gleam Breeze" class="w-12 h-12 rounded-xl object-cover">
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-gray-800 text-sm">Gleam Breeze</h3>
+                                <p class="text-xs text-gray-500">0.350L</p>
+                                <p class="font-bold text-red-500 text-sm">$3.15</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button class="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors">
+                                    <i class="ri-subtract-line text-xs text-gray-600"></i>
+                                </button>
+                                <span class="text-sm font-medium text-gray-800 min-w-[1rem] text-center">1</span>
+                                <button class="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors">
+                                    <i class="ri-add-line text-xs text-gray-600"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="flex gap-2">
+                            <input type="text" placeholder="PROMO CODE" class="flex-1 px-4 py-3 bg-gray-50 rounded-2xl text-sm font-medium placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-200">
+                            <button class="px-4 py-3 bg-gray-100 rounded-2xl text-sm font-medium text-gray-600 hover:bg-gray-200 transition-colors">
+                                <i class="ri-arrow-right-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-6 pt-4 border-t border-gray-100">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">DISCOUNT</span>
+                            <span class="font-semibold text-gray-800">30%</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">DELIVERY</span>
+                            <span class="font-semibold text-green-600">FREE</span>
+                        </div>
+                        <div class="flex justify-between text-lg font-bold pt-2 border-t border-gray-100">
+                            <span class="text-gray-800">TOTAL</span>
+                            <span class="text-gray-900">$12.15</span>
+                        </div>
+                    </div>
+                    
+                    <button id="confirm-order" class="w-full py-4 bg-red-500 text-white rounded-2xl font-bold text-lg hover:bg-red-600 transition-colors">
+                        Confirm Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+
+
+  <!-- GSAP Animations -->
+  <script src="script.js"></script>
+</body>
+</html>
